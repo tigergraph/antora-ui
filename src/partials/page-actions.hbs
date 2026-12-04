@@ -6,7 +6,7 @@
 {{#with @root.page.url}}
 <div class="page-actions is-before-toc{{#if (lookup @root.page.attributes "openapi-url")}} has-openapi{{/if}}" data-md-url="{{{relativize (md-url this)}}}">
   {{#with (lookup @root.page.attributes "openapi-url")}}
-  <a class="page-actions-openapi" href="{{{this}}}" download="openapi.yaml">
+  <a class="page-actions-openapi" href="{{{this}}}" download="openapi.yaml" data-page-action="download-openapi">
     <svg class="page-actions-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 4.5v10"/>
       <path d="m8 11 4 4 4-4"/>
@@ -18,7 +18,7 @@
   {{#with (lookup @root.page.attributes "postman-url")}}
   {{!-- Asciidoctor already escapes & in header attribute values, so escaping again here
         would send Postman &amp;source= instead of &source=. --}}
-  <a class="page-actions-postman" href="{{{this}}}" target="_blank" rel="noopener">
+  <a class="page-actions-postman" href="{{{this}}}" target="_blank" rel="noopener" data-page-action="postman">
     <img src="{{{@root.uiRootPath}}}/img/run-in-postman.svg" alt="Run in Postman" width="128" height="32">
   </a>
   {{/with}}
@@ -49,7 +49,7 @@
         <span class="page-actions-hint">Copy page as Markdown for LLMs</span>
       </span>
     </button>
-    <a class="page-actions-item" role="menuitem" href="{{{relativize (md-url this)}}}" target="_blank" rel="noopener">
+    <a class="page-actions-item" role="menuitem" data-page-action="view-markdown" href="{{{relativize (md-url this)}}}" target="_blank" rel="noopener">
       <span class="page-actions-chip">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
           <path d="M22.27 19.385H1.73A1.73 1.73 0 010 17.655V6.345a1.73 1.73 0 011.73-1.73h20.54A1.73 1.73 0 0124 6.345v11.308a1.73 1.73 0 01-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/>

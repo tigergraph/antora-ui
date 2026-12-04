@@ -124,7 +124,7 @@
 
   Array.prototype.forEach.call(root.querySelectorAll('[data-page-action]'), function (el) {
     var action = el.getAttribute('data-page-action')
-    if (!action || action === 'copy') return
+    if (!action || action === 'copy' || action === 'download-openapi' || action === 'postman') return
     var href = assistantUrl(action, absoluteUrl(mdUrl))
     if (href) el.setAttribute('href', href)
     el.addEventListener('click', function () {

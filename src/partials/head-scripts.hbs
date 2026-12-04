@@ -1,2 +1,14 @@
 <script>var uiRootPath = '{{{uiRootPath}}}'</script>
 <link rel="preconnect" href="https://CTOKZGN7YQ-dsn.algolia.net" crossorigin />
+{{#if (eq page.component.name 'savanna')}}
+<script id="docs-analytics" type="application/json">
+{
+  "module": {{{json page.module}}},
+  "pageTitle": {{{json (detag page.title)}}},
+  "canonicalUrl": {{{json page.canonicalUrl}}}
+}
+</script>
+{{/if}}
+{{#if (and (eq page.component.name 'savanna') site.keys.mixpanelToken)}}
+<meta name="docs-mixpanel-token" content="{{site.keys.mixpanelToken}}">
+{{/if}}
